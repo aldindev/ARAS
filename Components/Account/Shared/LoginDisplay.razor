@@ -1,0 +1,29 @@
+﻿<div class="nav-item">
+    <AuthorizeView>
+        <Authorized>
+            <div class="dropdown">
+                <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    Hello, @GetDisplayName(context.User)!
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/Account/Manage">Manage Account</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="/MicrosoftIdentity/Account/SignOut">Logout</a></li>
+                </ul>
+            </div>
+        </Authorized>
+        <NotAuthorized>
+            <a class="btn btn-primary" href="/MicrosoftIdentity/Account/SignIn">Login with Azure AD</a>
+        </NotAuthorized>
+    </AuthorizeView>
+</div>
+
+@code {
+    private string GetDisplayName(System.Security.Claims.ClaimsPrincipal user)
+    {
+        return user?.FindFirst("name")?.Value ??
+               user?.FindFirst("preferred_username")?.Value ??
+               user?.Identity?.Name ??
+               "User";
+    }
+}
