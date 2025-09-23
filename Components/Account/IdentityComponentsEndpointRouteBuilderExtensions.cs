@@ -23,7 +23,7 @@ namespace Microsoft.AspNetCore.Routing
 
             accountGroup.MapPost("/PerformExternalLogin", (
                 HttpContext context,
-                [FromServices] SignInManager<ApplicationUser> signInManager,
+                [FromServices] SignInManager<ApplicationUser> signInManager, // Corrected
                 [FromForm] string provider,
                 [FromForm] string returnUrl) =>
             {
@@ -42,7 +42,7 @@ namespace Microsoft.AspNetCore.Routing
 
             accountGroup.MapPost("/Logout", async (
                 ClaimsPrincipal user,
-                SignInManager<ApplicationUser> signInManager,
+                [FromServices] SignInManager<ApplicationUser> signInManager, // Corrected
                 [FromForm] string returnUrl) =>
             {
                 await signInManager.SignOutAsync();
@@ -53,7 +53,7 @@ namespace Microsoft.AspNetCore.Routing
 
             manageGroup.MapPost("/LinkExternalLogin", async (
                 HttpContext context,
-                [FromServices] SignInManager<ApplicationUser> signInManager,
+                [FromServices] SignInManager<ApplicationUser> signInManager, // Corrected
                 [FromForm] string provider) =>
             {
                 // Clear the existing external cookie to ensure a clean login process
@@ -73,8 +73,8 @@ namespace Microsoft.AspNetCore.Routing
 
             manageGroup.MapPost("/DownloadPersonalData", async (
                 HttpContext context,
-                [FromServices] UserManager<ApplicationUser> userManager,
-                [FromServices] AuthenticationStateProvider authenticationStateProvider) =>
+                [FromServices] UserManager<ApplicationUser> userManager, // Corrected
+                [FromServices] AuthenticationStateProvider authenticationStateProvider) => // Corrected
             {
                 var user = await userManager.GetUserAsync(context.User);
                 if (user is null)

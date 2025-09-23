@@ -8,7 +8,7 @@
                 <ul class="dropdown-menu">
                     <li><a class="dropdown-item" href="/Account/Manage">Manage Account</a></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="/Account/Logout">Logout</a></li>
+                    <li><a class="dropdown-item" href="/MicrosoftIdentity/Account/SignOut">Logout</a></li>
                 </ul>
             </div>
         </Authorized>
@@ -21,9 +21,9 @@
 @code {
     private string GetDisplayName(System.Security.Claims.ClaimsPrincipal user)
     {
-        return user?.FindFirst("name")?.Value ??
-               user?.FindFirst("preferred_username")?.Value ??
-               user?.Identity?.Name ??
+        return user?.FindFirst("name")?.Value ?? 
+               user?.FindFirst("preferred_username")?.Value ?? 
+               user?.Identity?.Name ?? 
                "User";
     }
 }
